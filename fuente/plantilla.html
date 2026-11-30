@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recorrido de las residentes · ENS «República del Paraguay»</title>
+<style>
+/*FUENTES*/
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0f172a;font-family:'EMA Texto',system-ui,sans-serif;color:#1a1420}
+#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;z-index:5}
+body.limpio .hud:not(#subt){display:none}
+#panel{left:22px;top:22px;width:min(380px,34vw);background:rgba(255,254,248,.94);border-radius:22px;padding:18px 20px 14px;box-shadow:0 12px 40px rgba(0,0,0,.28);border-top:10px solid var(--c,#fbbf24)}
+#panel.entra{animation:entra .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes entra{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+#pNum{font:800 14px 'EMA Texto';letter-spacing:.12em;text-transform:uppercase;color:#6b6475}
+#pNombre{font:400 clamp(40px,5vw,72px)/1 'EMA Titulo';color:var(--c);-webkit-text-stroke:2px #1a1420;text-transform:uppercase;margin:4px 0 2px}
+#pTitulo{font:900 22px/1.15 'EMA Grito';margin:2px 0}
+#pCurso{font:800 15px 'EMA Texto';color:#57506a;margin-bottom:10px}
+.tarj{background:#fff;border-radius:14px;padding:9px 12px;margin-top:8px;border-left:6px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.08);opacity:0;animation:tarj .5s ease forwards}
+.tarj b{font:900 13px 'EMA Grito';text-transform:uppercase;letter-spacing:.06em;color:#1a1420}
+.tarj p{margin:3px 0 0;font:700 15px/1.3 'EMA Texto'}
+@keyframes tarj{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#charla{right:22px;bottom:84px;width:min(360px,34vw);background:rgba(26,20,32,.9);color:#fff;border-radius:22px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#btnHablar{width:100%;border:0;border-radius:16px;padding:14px;font:900 20px 'EMA Grito';background:var(--c,#fbbf24);color:#1a1420;cursor:pointer}
+#btnHablar.rojo{background:#ef4444;color:#fff}
+#estado{font:700 13px 'EMA Texto';opacity:.85;margin:8px 2px}
+#formTxt{display:flex;gap:6px}
+#txt{flex:1;border:0;border-radius:12px;padding:10px;font:700 15px 'EMA Texto'}
+#formTxt button,.chico{border:0;border-radius:12px;padding:8px 12px;font:800 14px 'EMA Texto';cursor:pointer;background:#fff;color:#1a1420}
+#elegidas{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#elegidas button{border:2px solid var(--c);background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font:800 13px 'EMA Texto';cursor:pointer}
+#elegidas button.on{background:var(--c);color:#1a1420}
+#opciones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font:700 12px 'EMA Texto'}
+#opciones select{border-radius:8px;font:700 12px 'EMA Texto'}
+#nav{left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(26,20,32,.85);padding:8px 10px;border-radius:999px}
+#nav button{border:0;cursor:pointer;font:900 15px 'EMA Grito'}
+#btnAnt,#btnSig{width:42px;height:42px;border-radius:50%;background:#fff;color:#1a1420;font-size:20px!important}
+#mapa{display:flex;gap:5px}
+#mapa button{width:34px;height:34px;border-radius:50%;background:#3b3346;color:#fff}
+#mapa button.on{background:#fbbf24;color:#1a1420;transform:scale(1.15)}
+#subt{left:50%;bottom:92px;transform:translateX(-50%);max-width:min(860px,60vw);text-align:center;background:rgba(10,8,14,.82);color:#fff;font:800 clamp(17px,1.6vw,24px)/1.3 'EMA Texto';padding:10px 18px;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+#subt.on{opacity:1}
+#aviso{left:50%;top:20px;transform:translateX(-50%);background:#fef3c7;border:3px solid #f59e0b;border-radius:14px;padding:10px 16px;font:800 15px 'EMA Texto';opacity:0;transition:.3s;pointer-events:none;max-width:80vw}
+#aviso.on{opacity:1}
+#creditos{right:14px;top:10px;font:700 11px 'EMA Texto';color:#1a1420;background:rgba(255,255,255,.7);padding:5px 10px;border-radius:10px;max-width:46vw;text-align:right}
+#portadaTxt{left:50%;top:18px;transform:translateX(-50%);text-align:center;background:rgba(255,254,248,.92);padding:10px 22px;border-radius:16px;font:800 16px 'EMA Texto'}
+#inicio{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#2f6b45,#0f1f17);color:#fff;text-align:center;transition:opacity .7s}
+#inicio.fuera{opacity:0;pointer-events:none}
+#inicio h1{font:400 clamp(44px,7vw,110px)/.95 'EMA Titulo';margin:0;color:#fde68a;text-transform:uppercase}
+#inicio p{font:800 clamp(15px,1.5vw,20px)/1.4 'EMA Texto';max-width:760px;margin:14px auto}
+#inicio img{height:110px}
+#btnEmpezar{margin-top:10px;border:0;border-radius:999px;padding:16px 38px;font:900 24px 'EMA Grito';background:#fbbf24;color:#1a1420;cursor:pointer}
+.tecla{display:inline-block;background:rgba(255,255,255,.15);border-radius:6px;padding:1px 7px;margin:0 2px}
+@media (max-width:760px){#panel{width:calc(100vw - 24px);left:12px;top:12px;padding:12px}#pNombre{font-size:38px}.tarj p{font-size:13px}#charla{width:calc(100vw - 24px);right:12px;bottom:70px}#creditos{display:none}#subt{max-width:92vw;bottom:auto;top:46%}}
+</style>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<div id="portadaTxt" class="hud" hidden>Avanzá con <span class="tecla">→</span> para caminar hasta la primera posta</div>
+<aside id="panel" class="hud" hidden>
+  <div id="pNum"></div><div id="pNombre"></div><div id="pTitulo"></div><div id="pCurso"></div><div id="pTarjetas"></div>
+</aside>
+<section id="charla" class="hud" hidden>
+  <button id="btnHablar">🎙 Hablar</button>
+  <div id="estado"></div>
+  <form id="formTxt"><input id="txt" placeholder="…o escribile acá" autocomplete="off"><button>Enviar</button></form>
+  <div id="elegidas" hidden></div>
+  <div id="opciones">
+    <span id="rondaCaja" hidden>Las demás se suman: <select id="ronda"><option value="0">nunca</option><option value="1" selected>1 vez</option><option value="2">2 veces</option><option value="3">3 veces</option></select></span>
+    <label><input type="checkbox" id="regenteAuto" checked> Juan Carlos aparece en la última</label>
+    <button id="btnRegente" class="chico" type="button">¿Chipá?</button>
+    <label><input type="checkbox" id="sonido" checked> sonido</label>
+  </div>
+</section>
+<nav id="nav" class="hud">
+  <button id="btnAnt" title="Volver (←)">‹</button>
+  <div id="mapa"><button data-i="0" title="Portada">★</button><button data-i="1">1</button><button data-i="2">2</button><button data-i="3">3</button><button data-i="4">4</button><button data-i="5">5</button><button data-i="6">6</button><button data-i="7">7</button><button data-i="8">8</button></div>
+  <button id="btnSig" title="Avanzar (→)">›</button>
+</nav>
+<div id="subt" class="hud"></div>
+<div id="aviso" class="hud"></div>
+<div id="creditos" class="hud">Humanas digitales creadas por Noelia Bordón · Silvia N. S. Sezella · Elizabeth Ramírez · Ana María Ferreyra · Esther Margarita González · Yenni Mabel Servín · Romina Paola Díaz<br>Equipo de práctica: Beatriz Mendoza y Ariel Cóceres · Prof. generalista Emilia Claes</div>
+<div id="inicio">
+  <div>
+    <img id="logoInicio" alt="Escuela Normal Superior «República del Paraguay»">
+    <h1>Recorrido de<br>las residentes</h1>
+    <p>Ocho postas para caminar y conversar. En cada una te espera una humana digital con la historia de su clase; en la última están todas juntas.</p>
+    <p style="font-size:14px;opacity:.85"><span class="tecla">→</span> avanzar · <span class="tecla">←</span> volver · <span class="tecla">1</span>–<span class="tecla">8</span> ir a una posta · <span class="tecla">M</span> hablar · <span class="tecla">F</span> pantalla completa · <span class="tecla">H</span> ocultar paneles<br>Para conversar hace falta internet y permitir el micrófono.</p>
+    <button id="btnEmpezar">Empezar el recorrido</button>
+  </div>
+</div>
+<script>Promise.all(['400 40px "EMA Titulo"','800 40px "EMA Grito"','900 40px "EMA Grito"','700 40px "EMA Texto"','800 40px "EMA Texto"','900 40px "EMA Texto"'].map(function(f){return document.fonts.load(f)})).catch(function(){}).then(function(){
+/*BUNDLE*/
+});</script>
+</body>
+</html>
