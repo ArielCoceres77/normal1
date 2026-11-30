@@ -632,6 +632,12 @@ lienzo.addEventListener('pointerup', () => { const v = { ...mouse }; const t0 = 
 document.querySelectorAll('#mapa button').forEach((b) => (b.onclick = () => irA(+b.dataset.i)));
 $('btnSig').onclick = () => irA(nav.i + 1); $('btnAnt').onclick = () => irA(nav.i - 1);
 $('btnHablar').onclick = botonHablar;
+function alternarVista(forzar) { const on = document.body.classList.toggle('limpio', forzar); $('btnVista').textContent = on ? '📋 Ver paneles' : '👁 Ver escena'; pintarMini(); }
+function pintarMini() { const b = $('btnMini'); const k = nav.i >= 1 && nav.i <= 7 ? PJ[POSTAS[nav.i - 1].key] : null; b.classList.toggle('disp', nav.i > 0 && !nav.viaje); b.classList.toggle('rojo', !!vivo.conv); b.textContent = vivo.conv ? '■ Terminar' : `🎙 ${k ? k.nombre : 'Hablar'}`; }
+setInterval(pintarMini, 400);
+$('btnVista').onclick = () => alternarVista();
+$('btnMini').onclick = botonHablar;
+if (innerWidth < 760) { const tj = () => {}; }
 $('btnRegente').onclick = () => irrumpeRegente();
 $('formTxt').onsubmit = (e) => { e.preventDefault(); const v = $('txt').value.trim(); $('txt').value = ''; escribir(v); };
 $('regenteAuto').onchange = programarRegente;
@@ -642,7 +648,7 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'Home' || e.key === '0') irA(0); else if (e.key === 'End') irA(8);
   else if (/^[1-8]$/.test(e.key)) irA(+e.key);
   else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
-  else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('limpio');
+  else if (e.key === 'h' || e.key === 'H') alternarVista();
   else if (e.key === 'm' || e.key === 'M' || e.key === ' ') { e.preventDefault(); if (nav.i > 0 && !nav.viaje) botonHablar(); }
 });
 $('btnEmpezar').onclick = () => { $('inicio').classList.add('fuera'); setTimeout(() => $('inicio').remove(), 700); try { actx = actx || new AudioContext(); actx.resume(); } catch {} mostrarPanel(0); };
