@@ -439,7 +439,7 @@ const sub = { t: 0 };
 function subtitular(quien, texto, dur) {
   const el = $('subt'); const pj = PJ[quien]; el.innerHTML = '';
   if (quien !== 'vos') { const b = document.createElement('b'); b.textContent = (pj ? pj.nombre : 'Vos') + ': '; b.style.color = pj ? pj.color : '#fff'; el.append(b); } else { const b = document.createElement('b'); b.textContent = 'Vos: '; el.append(b); }
-  el.append(document.createTextNode(texto)); el.classList.add('on'); clearTimeout(sub.t); sub.t = setTimeout(() => el.classList.remove('on'), Math.max(3, dur) * 1000);
+  el.append(document.createTextNode(texto.replace(/\[[^\]]*\]\s*/g, ''))); el.classList.add('on'); clearTimeout(sub.t); sub.t = setTimeout(() => el.classList.remove('on'), Math.max(3, dur) * 1000);
 }
 function aviso(t) { const a = $('aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('on'), 6000); }
 const estadoCharla = (t) => { $('estado').textContent = t; };
@@ -636,6 +636,7 @@ function alternarVista(forzar) { const on = document.body.classList.toggle('limp
 function pintarMini() { const b = $('btnMini'); const k = nav.i >= 1 && nav.i <= 7 ? PJ[POSTAS[nav.i - 1].key] : null; b.classList.toggle('disp', nav.i > 0 && !nav.viaje); b.classList.toggle('rojo', !!vivo.conv); b.textContent = vivo.conv ? '■ Terminar' : `🎙 ${k ? k.nombre : 'Hablar'}`; }
 setInterval(pintarMini, 400);
 $('btnVista').onclick = () => alternarVista();
+$('btnSubt').onclick = () => { const off = document.body.classList.toggle('sinsubt'); $('btnSubt').style.opacity = off ? 0.45 : 1; $('btnSubt').textContent = off ? 'CC ✕' : 'CC'; };
 $('btnMini').onclick = botonHablar;
 if (innerWidth < 760) { const tj = () => {}; }
 $('btnRegente').onclick = () => irrumpeRegente();
@@ -654,5 +655,5 @@ addEventListener('keydown', (e) => {
 $('btnEmpezar').onclick = () => { $('inicio').classList.add('fuera'); setTimeout(() => $('inicio').remove(), 700); try { actx = actx || new AudioContext(); actx.resume(); } catch {} mostrarPanel(0); };
 
 $('logoInicio').src = LOGO_ENSRP;
-window.__pres = { camera, irA, nav, figuras, ARCO_FINAL, irrumpeRegente, terminar: () => { if (nav.viaje) { nav.viaje.t0 = -99; actualizarViaje(); } camera.position.copy(camPos); } };
+window.__pres = { camera, subtitular, irA, nav, figuras, ARCO_FINAL, irrumpeRegente, terminar: () => { if (nav.viaje) { nav.viaje.t0 = -99; actualizarViaje(); } camera.position.copy(camPos); } };
 document.fonts.ready.then(() => { animar(); mostrarPanel(0); });

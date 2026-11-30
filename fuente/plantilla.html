@@ -45,7 +45,8 @@ body.limpio #btnMini.disp{display:block}
 #mapa{display:flex;gap:5px}
 #mapa button{width:34px;height:34px;border-radius:50%;background:#3b3346;color:#fff}
 #mapa button.on{background:#fbbf24;color:#1a1420;transform:scale(1.15)}
-#subt{left:50%;bottom:92px;transform:translateX(-50%);max-width:min(860px,60vw);text-align:center;background:rgba(10,8,14,.82);color:#fff;font:800 clamp(17px,1.6vw,24px)/1.3 'EMA Texto';padding:10px 18px;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+#subt{left:50%;bottom:78px;transform:translateX(-50%);max-width:min(640px,56vw);text-align:center;background:rgba(10,8,14,.72);color:#fff;font:800 clamp(13px,1.1vw,17px)/1.3 'EMA Texto';padding:6px 12px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:calc(2.6em + 12px)}
+body.sinsubt #subt{display:none}
 #subt.on{opacity:1}
 #aviso{left:50%;top:20px;transform:translateX(-50%);background:#fef3c7;border:3px solid #f59e0b;border-radius:14px;padding:10px 16px;font:800 15px 'EMA Texto';opacity:0;transition:.3s;pointer-events:none;max-width:80vw}
 #aviso.on{opacity:1}
@@ -58,7 +59,7 @@ body.limpio #btnMini.disp{display:block}
 #inicio img{height:110px}
 #btnEmpezar{margin-top:10px;border:0;border-radius:999px;padding:16px 38px;font:900 24px 'EMA Grito';background:#fbbf24;color:#1a1420;cursor:pointer}
 .tecla{display:inline-block;background:rgba(255,255,255,.15);border-radius:6px;padding:1px 7px;margin:0 2px}
-@media (max-width:760px){#nav{gap:4px;padding:6px;bottom:10px}#mapa{gap:3px}#mapa button{width:28px;height:28px;font-size:13px}#btnAnt,#btnSig{width:32px;height:32px}#vista{top:12px;right:12px}#vista button{padding:9px 13px;font-size:14px}#panel{top:60px!important}#panel{width:calc(100vw - 24px);left:12px;top:12px;padding:12px}#pNombre{font-size:38px}.tarj p{font-size:13px}#charla{width:calc(100vw - 24px);right:12px;bottom:70px}#creditos{display:none}#subt{max-width:92vw;bottom:auto;top:46%}}
+@media (max-width:760px){#nav{gap:4px;padding:6px;bottom:10px}#mapa{gap:3px}#mapa button{width:28px;height:28px;font-size:13px}#btnAnt,#btnSig{width:32px;height:32px}#vista{top:12px;right:12px}#vista button{padding:9px 13px;font-size:14px}#panel{top:60px!important}#panel{width:calc(100vw - 24px);left:12px;top:12px;padding:12px}#pNombre{font-size:38px}.tarj p{font-size:13px}#charla{width:calc(100vw - 24px);right:12px;bottom:70px}#creditos{display:none}#subt{max-width:86vw;bottom:62px;font-size:12px;padding:5px 10px}}
 </style>
 </head>
 <body>
@@ -84,7 +85,7 @@ body.limpio #btnMini.disp{display:block}
   <div id="mapa"><button data-i="0" title="Portada">★</button><button data-i="1">1</button><button data-i="2">2</button><button data-i="3">3</button><button data-i="4">4</button><button data-i="5">5</button><button data-i="6">6</button><button data-i="7">7</button><button data-i="8">8</button></div>
   <button id="btnSig" title="Avanzar (→)">›</button>
 </nav>
-<div id="vista" class="hud"><button id="btnMini" type="button">🎙 Hablar</button><button id="btnVista" type="button">👁 Ver escena</button></div>
+<div id="vista" class="hud"><button id="btnMini" type="button">🎙 Hablar</button><button id="btnSubt" type="button" title="Subtítulos">CC</button><button id="btnVista" type="button">👁 Ver escena</button></div>
 <div id="subt" class="hud"></div>
 <div id="aviso" class="hud"></div>
 <div id="creditos" class="hud">Humanas digitales creadas por Noelia Bordón · Silvia N. S. Sezella · Elizabeth Ramírez · Ana María Ferreyra · Esther Margarita González · Yenni Mabel Servín · Romina Paola Díaz<br>Equipo de práctica: Beatriz Mendoza y Ariel Cóceres · Prof. generalista Emilia Claes</div>
